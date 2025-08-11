@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Intake Tracker 💧</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+    <header>
+        <h1>💧 Aqua Log</h1>
+        <p>Stay Hydrated, Stay Healthy</p>
+    </header>
+    <div class="goal-section">
+            <div class="goal-input">
+                <label for="dailyGoal">Daily Goal:</label>
+                <input type="number" id="dailyGoal" value="2000" min="500" max="5000" step="100">
+                <span>ml</span>
+                <button onclick="setDailyGoal()">Set</button>
+            </div>
+            <div id="goalDisplay">Daily Goal: 2000ml</div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-circle">
+                <svg viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="85" class="progress-bg"></circle>
+                    <circle cx="100" cy="100" r="85" class="progress-fill" id="progressCircle"
+                            stroke-dasharray="0 534" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="progress-text">
+                    <span class="amount" id="currentAmount">0</span>
+                    <div class="unit">ml consumed</div>
+                    <div class="unit" id="progressPercentage">0%</div>
+                </div>
+            </div>
+        </div>
+        <div class="quick-add">
+            <button onclick="addWater(250)">
+                <span class="wave">🥤</span>
+                <span>Glass</span>
+                <small>250ml</small>
+            </button>
+            <button onclick="addWater(500)">
+                <span class="wave">🍼</span>
+                <span>Bottle</span>
+                <small>500ml</small>
+            </button>
+            <button onclick="addWater(750)">
+                <span class="wave">🧃</span>
+                <span>Large</span>
+                <small>750ml</small>
+            </button>
+            <button onclick="addWater(1000)">
+                <span class="wave">💧</span>
+                <span>Liter</span>
+                <small>1000ml</small>
+            </button>
+        </div>
+        <div class="custom-add">
+            <input type="number" id="customAmount" placeholder="Enter ml" min="1" max="2000">
+            <button onclick="addCustomWater()">Add</button>
+        </div>
+
+        <div class="history">
+            <h3>Today's Log</h3>
+            <div id="historyList">
+                <div style="text-align: center; color: #64748b; padding: 20px;">
+                    No water logged yet. Start drinking! 💧
+                </div>
+            </div>
+        </div>
+
+        <button class="reset-btn" onclick="resetDaily()">Reset Daily Progress</button>
+    </div>
+
+    <div class="celebration" id="celebration">
+        🎉 Congratulations! 🎉<br>
+        You've reached your daily goal!
+    </div>
+</div>
+</body>
+<script src="script.js"></script>
+</html>
